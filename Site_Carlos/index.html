@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Carlos Bellote — Odontologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy-950:#061a3d;
+    --navy-900:#0a2455;
+    --navy-800:#0e2f6e;
+    --blue-700:#134fb0;
+    --blue-600:#1656c9;
+    --blue-500:#3a78e8;
+    --blue-400:#6aa0f2;
+    --ice-50:#f6f9ff;
+    --ice-100:#eef4ff;
+    --steel-300:#b9cbe8;
+    --steel-200:#d7e3f7;
+    --white:#ffffff;
+    --shadow-blue: 0 20px 60px -20px rgba(10,36,85,.45);
+    --ease: cubic-bezier(.22,.9,.28,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--ice-50);
+    color:var(--navy-950);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--blue-500);color:#fff;}
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{
+    width:min(1180px, 90%);
+    margin-inline:auto;
+  }
+  .eyebrow{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    color:var(--blue-600);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--blue-500);
+    display:inline-block;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  [data-reveal].in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+  [data-reveal="fade"]{transform:none;}
+  [data-reveal="left"]{transform:translateX(-40px);}
+  [data-reveal="left"].in-view{transform:translateX(0);}
+  [data-reveal="right"]{transform:translateX(40px);}
+  [data-reveal="right"].in-view{transform:translateX(0);}
+  [data-reveal="scale"]{transform:scale(.92);}
+  [data-reveal="scale"].in-view{transform:scale(1);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    [data-reveal]{opacity:1 !important; transform:none !important; transition:none !important;}
+    *{animation:none !important;}
+  }
+
+  /* ---------- Navbar ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    padding:18px 0;
+    transition:padding .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  header.nav .container{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  header.nav.scrolled{
+    padding:10px 0;
+    background:rgba(6,26,61,.72);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    box-shadow:0 10px 30px -14px rgba(6,26,61,.5);
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--white);
+  }
+  .brand .mark{
+    width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, var(--blue-400), var(--navy-900) 78%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;
+  }
+  .brand .mark svg{width:20px;height:20px;}
+  nav.links{
+    display:flex;gap:34px;
+    font-size:.88rem;font-weight:500;
+    color:var(--steel-200);
+  }
+  nav.links a{
+    position:relative;
+    padding:4px 0;
+    transition:color .3s;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--blue-400);
+    transition:width .35s var(--ease);
+  }
+  nav.links a:hover{color:#fff;}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--white);
+    color:var(--navy-900);
+    padding:11px 22px;
+    border-radius:100px;
+    font-size:.85rem;font-weight:600;
+    box-shadow:0 8px 20px -8px rgba(0,0,0,.35);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,0,0,.4);}
+  .burger{display:none;background:none;border:0;width:34px;height:26px;position:relative;cursor:pointer;}
+  .burger span{position:absolute;left:0;right:0;height:2px;background:#fff;border-radius:2px;transition:.35s var(--ease);}
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:11px;}
+  .burger span:nth-child(3){top:22px;}
+  .burger.open span:nth-child(1){top:11px;transform:rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){top:11px;transform:rotate(-45deg);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(1100px 700px at 78% 10%, rgba(58,120,232,.55), transparent 60%),
+      radial-gradient(900px 600px at 10% 90%, rgba(14,47,110,.7), transparent 65%),
+      linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--blue-700) 100%);
+    overflow:hidden;
+    padding-top:110px;
+    padding-bottom:80px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:40px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2.3rem, 4.4vw, 3.7rem);
+    line-height:1.08;
+    font-weight:500;
+    margin:22px 0 24px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--blue-400);
+    background:linear-gradient(90deg, #bcd4ff, #fff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    color:var(--steel-200);
+    font-size:1.08rem;
+    line-height:1.7;
+    max-width:520px;
+    margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    color:#fff;
+    padding:15px 30px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:.92rem;
+    box-shadow:0 14px 32px -12px rgba(20,80,200,.65);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(20,80,200,.8);}
+  .btn-ghost{
+    color:#fff;
+    font-weight:500;
+    font-size:.92rem;
+    padding:15px 6px;
+    display:inline-flex;align-items:center;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,.35);
+    transition:border-color .3s, gap .3s;
+  }
+  .btn-ghost:hover{border-color:#fff;gap:14px;}
+
+  .hero-stats{
+    display:flex;gap:34px;
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  .hero-stats div b{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:1.6rem;
+    color:#fff;
+    font-weight:500;
+  }
+  .hero-stats div span{
+    font-size:.76rem;
+    color:var(--steel-300);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+
+  .hero-visual{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    height:520px;
+  }
+  .glow-ring{
+    position:absolute;
+    width:420px;height:420px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);
+    animation:spin 40s linear infinite;
+  }
+  .glow-ring.r2{width:500px;height:500px;border-color:rgba(255,255,255,.09);animation-duration:60s;animation-direction:reverse;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .logo-plate{
+    position:relative;
+    width:340px;height:340px;
+    border-radius:50%;
+    background:radial-gradient(circle at 34% 28%, #2b64d8, var(--navy-950) 75%);
+    box-shadow:0 40px 90px -30px rgba(4,16,45,.8), 0 0 0 1px rgba(255,255,255,.1) inset;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  .logo-plate img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));}
+
+  .sparkle{
+    position:absolute;
+    color:#fff;
+    animation:twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
+
+  .scroll-cue{
+    position:absolute;
+    bottom:32px;left:50%;transform:translateX(-50%);
+    z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--steel-300);
+    font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:40px;background:linear-gradient(#fff, transparent);animation:pulse-line 2s infinite;}
+  @keyframes pulse-line{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ---------- Signature swoosh divider ---------- */
+  .swoosh-divider{
+    position:relative;
+    width:100%;
+    height:120px;
+    margin-top:-1px;
+    overflow:visible;
+  }
+  .swoosh-divider svg{width:100%;height:100%;display:block;}
+  .swoosh-divider path{
+    fill:none;
+    stroke:url(#swooshGradient);
+    stroke-width:2;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    transition:stroke-dashoffset 1.6s var(--ease);
+  }
+  .swoosh-divider.in-view path{stroke-dashoffset:0;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:120px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head h2{
+    font-size:clamp(1.9rem,3vw,2.6rem);
+    margin-top:16px;
+    color:var(--navy-950);
+    font-weight:500;
+  }
+  .section-head p{
+    margin-top:18px;
+    color:#5b6b8c;
+    font-size:1.02rem;
+    line-height:1.7;
+  }
+
+  /* ---------- About ---------- */
+  .about{background:var(--white);}
+  .about-grid{
+    display:grid;grid-template-columns:.9fr 1.1fr;
+    gap:70px;align-items:center;
+  }
+  .about-portrait{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:28px;
+    background:linear-gradient(160deg, var(--navy-900), var(--blue-700) 120%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-blue);
+    overflow:hidden;
+  }
+  .about-portrait::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.18), transparent 45%);
+  }
+  .about-portrait img{width:60%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));}
+  .about-portrait .tag{
+    position:absolute;bottom:22px;left:22px;right:22px;
+    background:rgba(6,26,61,.55);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:16px;
+    padding:16px 18px;
+    color:#fff;
+  }
+  .about-portrait .tag b{font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem;display:block;}
+  .about-portrait .tag span{font-size:.78rem;color:var(--steel-300);}
+
+  .cred-list{
+    margin-top:34px;
+    display:grid;
+    gap:18px;
+  }
+  .cred-item{
+    display:flex;gap:16px;
+    padding:18px 0;
+    border-top:1px solid var(--ice-100);
+  }
+  .cred-item .num{
+    font-family:'Fraunces',serif;
+    color:var(--blue-500);
+    font-size:1.1rem;
+    font-weight:500;
+    min-width:34px;
+  }
+  .cred-item h4{font-size:1rem;font-weight:600;margin-bottom:4px;}
+  .cred-item p{font-size:.9rem;color:#647394;line-height:1.6;}
+
+  /* ---------- Services ---------- */
+  .services{
+    background:linear-gradient(180deg, var(--ice-50), var(--ice-100));
+  }
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .service-card{
+    background:#fff;
+    border-radius:22px;
+    padding:36px 30px;
+    border:1px solid var(--ice-100);
+    box-shadow:0 20px 45px -30px rgba(10,36,85,.25);
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s;
+    position:relative;
+    overflow:hidden;
+  }
+  .service-card::after{
+    content:"";
+    position:absolute;top:-40%;right:-30%;
+    width:180px;height:180px;
+    background:radial-gradient(circle, rgba(58,120,232,.14), transparent 70%);
+    transition:opacity .4s;
+    opacity:0;
+  }
+  .service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 30px 60px -28px rgba(10,36,85,.4);
+    border-color:var(--blue-400);
+  }
+  .service-card:hover::after{opacity:1;}
+  .service-icon{
+    width:54px;height:54px;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--blue-600), var(--navy-900));
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .service-icon svg{width:26px;height:26px;stroke:#fff;}
+  .service-card h3{font-size:1.15rem;font-weight:600;margin-bottom:10px;font-family:'Fraunces',serif;}
+  .service-card p{font-size:.92rem;color:#647394;line-height:1.65;}
+
+  /* ---------- Diferenciais ---------- */
+  .diff{
+    background:
+      radial-gradient(900px 500px at 85% 0%, rgba(58,120,232,.35), transparent 60%),
+      linear-gradient(180deg, var(--navy-950), var(--navy-900));
+    color:#fff;
+  }
+  .diff .section-head p{color:var(--blue-300);}
+  .diff .eyebrow{color:var(--blue-300);}
+  .diff-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:rgba(210, 201, 201, 0.163);
+    border-radius:24px;
+    overflow:hidden;
+  }
+  .diff-item{
+    background:var(--navy-950);
+    padding:44px 28px;
+    text-align:left;
+  }
+  .diff-item b{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:2.4rem;
+    display:block;
+    background:linear-gradient(90deg,#fff, var(--blue-400));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .diff-item span{
+    display:block;margin-top:10px;
+    font-size:.86rem;color:var(--steel-300);
+    line-height:1.5;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{background:var(--white);}
+  .t-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .t-card{
+    background:var(--ice-50);
+    border-radius:22px;
+    padding:34px 30px;
+    border:1px solid var(--ice-100);
+  }
+  .t-stars{color:var(--blue-500);font-size:1rem;letter-spacing:2px;margin-bottom:18px;}
+  .t-card p{font-size:.96rem;line-height:1.75;color:#3a4763;font-style:italic;}
+  .t-who{
+    display:flex;align-items:center;gap:12px;
+    margin-top:24px;
+  }
+  .t-avatar{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg, var(--blue-500), var(--navy-800));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Fraunces',serif;font-weight:600;
+  }
+  .t-who b{display:block;font-size:.9rem;}
+  .t-who span{font-size:.78rem;color:#8493b3;}
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:linear-gradient(180deg, var(--ice-100), var(--ice-50));
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .info-list{display:grid;gap:24px;margin-top:30px;}
+  .info-row{display:flex;gap:16px;align-items:flex-start;}
+  .info-row .ico{
+    width:42px;height:42px;border-radius:12px;
+    background:#fff;border:1px solid var(--ice-100);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 10px 24px -16px rgba(10,36,85,.4);
+  }
+  .info-row .ico svg{width:19px;height:19px;stroke:var(--blue-600);}
+  .info-row h4{font-size:.95rem;font-weight:600;margin-bottom:3px;}
+  .info-row p{font-size:.88rem;color:#647394;line-height:1.6;}
+
+  form.book{
+    background:#fff;
+    border-radius:24px;
+    padding:38px;
+    box-shadow:var(--shadow-blue);
+    border:1px solid var(--ice-100);
+  }
+  form.book h3{font-size:1.3rem;margin-bottom:6px;}
+  form.book p.sub{font-size:.86rem;color:#8493b3;margin-bottom:26px;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-size:.78rem;font-weight:600;
+    color:var(--navy-900);margin-bottom:8px;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    padding:13px 16px;
+    border-radius:12px;
+    border:1px solid #dfe7f5;
+    background:var(--ice-50);
+    font-family:'Inter',sans-serif;
+    font-size:.92rem;
+    color:var(--navy-950);
+    transition:border-color .3s, box-shadow .3s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--blue-500);
+    box-shadow:0 0 0 4px rgba(58,120,232,.15);
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .submit-btn{
+    width:100%;
+    background:linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:.94rem;
+    cursor:pointer;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+    box-shadow:0 16px 30px -14px rgba(20,80,200,.6);
+  }
+  .submit-btn:hover{transform:translateY(-2px);}
+  .form-success{
+    display:none;
+    text-align:center;
+    padding:20px;
+    color:var(--blue-700);
+    font-weight:600;
+    font-size:.92rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy-950);
+    color:var(--steel-300);
+    padding:60px 0 30px;
+  }
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand{color:#fff;font-family:'Fraunces',serif;font-size:1.1rem;display:flex;align-items:center;gap:12px;}
+  .footer-links{display:flex;gap:50px;flex-wrap:wrap;}
+  .footer-col h5{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+  .footer-col a{display:block;font-size:.87rem;margin-bottom:9px;color:var(--steel-300);transition:color .3s;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;
+    padding-top:26px;font-size:.8rem;color:#5a6c93;
+    flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:340px;order:-1;}
+    .logo-plate{width:220px;height:220px;}
+    .glow-ring{width:280px;height:280px;}
+    .glow-ring.r2{width:340px;height:340px;}
+    .about-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .diff-grid{grid-template-columns:repeat(2,1fr);}
+    .t-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .diff-grid{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;gap:24px;}
+  }
+
+  /* Mobile nav panel */
+  .mobile-panel{
+    position:fixed;inset:0 0 0 auto;
+    width:min(320px,80%);
+    height:100vh;
+    background:var(--navy-950);
+    z-index:200;
+    padding:100px 30px 30px;
+    transform:translateX(100%);
+    transition:transform .5s var(--ease);
+    display:flex;flex-direction:column;gap:26px;
+  }
+  .mobile-panel.open{transform:translateX(0);}
+  .mobile-panel a{color:#fff;font-size:1.05rem;font-family:'Fraunces',serif;}
+  .mobile-overlay{
+    position:fixed;inset:0;background:rgba(6,26,61,.6);
+    backdrop-filter:blur(4px);
+    z-index:150;
+    opacity:0;pointer-events:none;
+    transition:opacity .4s;
+  }
+  .mobile-overlay.open{opacity:1;pointer-events:auto;}
+</style>
+
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="container">
+    <a href="#top" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3c-3 0-5 1.5-5 4.2 0 3.6 1.6 8 2.6 10.4.4.9 1.7.9 2.1 0 .3-.7.7-1.6 1-2.6.1-.4.7-.4.8 0 .3 1 .7 1.9 1 2.6.4.9 1.7.9 2.1 0C17.4 15.2 19 10.8 19 7.2 19 4.5 17 3 14 3c-.7 0-1.4.2-2 .5-.6-.3-1.3-.5-2-.5z"/></svg>
+      </span>
+      Dr. Carlos Bellote
+    </a>
+    <nav class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#contato" class="nav-cta">Agendar consulta</a>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#sobre">Sobre</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#contato">Contato</a>
+  <a href="#contato" class="nav-cta" style="color:var(--navy-900);text-align:center;">Agendar consulta</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow" data-reveal="left">Odontologia de precisão</div>
+      <h1 data-reveal="left">Cuidado clínico refinado para um sorriso <em>que inspira confiança</em>.</h1>
+      <p class="lead" data-reveal="left">O consultório do Dr. Carlos Bellote une tecnologia digital, técnica apurada e atendimento humano para cuidar da sua saúde bucal em cada etapa — do diagnóstico ao sorriso final.</p>
+      <div class="hero-actions" data-reveal="left">
+        <a href="#contato" class="btn-primary">
+          Agendar avaliação
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#servicos" class="btn-ghost">Ver especialidades →</a>
+      </div>
+      <div class="hero-stats" data-reveal="left">
+        <div><b data-count="15">0</b><span>Anos de prática</span></div>
+        <div><b data-count="3200">0</b><span>Sorrisos tratados</span></div>
+        <div><b data-count="98">0</b><span>% de satisfação</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal="scale">
+      <div class="glow-ring r2"></div>
+      <div class="glow-ring"></div>
+      <div class="logo-plate">
+        <img src="carlos.jpeg" alt="Logo Dr. Carlos Bellote">
+      </div>
+      <svg class="sparkle" style="top:14%;right:10%;" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 0l2.2 8.8L23 11l-8.8 2.2L12 22l-2.2-8.8L1 11l8.8-2.2z"/></svg>
+      <svg class="sparkle" style="bottom:18%;left:8%;animation-delay:.8s;" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 0l2.2 8.8L23 11l-8.8 2.2L12 22l-2.2-8.8L1 11l8.8-2.2z"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Role para descobrir</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- Signature swoosh divider -->
+<div class="swoosh-divider" data-reveal="fade">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="swooshGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0a2455"/>
+        <stop offset="55%" stop-color="#3a78e8"/>
+        <stop offset="100%" stop-color="#0a2455"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,20 C250,110 450,-20 650,40 C850,95 950,10 1200,55"/>
+  </svg>
+</div>
+
+<!-- ============ SOBRE ============ -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div data-reveal="left">
+      <div class="about-portrait">
+        <img src="carlos.jpeg" alt="Dr. Carlos Bellote">
+        <div class="tag">
+          <b>Dr. Carlos Bellote</b>
+          <span>Cirurgião-dentista · CRO regularizado</span>
+        </div>
+      </div>
+    </div>
+    <div data-reveal="right">
+      <div class="eyebrow">Sobre o profissional</div>
+      <h2>Formação sólida, prática atualizada e escuta atenta em cada consulta.</h2>
+      <p style="margin-top:18px;color:#5b6b8c;font-size:1.02rem;line-height:1.75;">
+        Dr. Carlos Bellote conduz cada tratamento com um princípio simples: entender primeiro, tratar depois. Sua rotina combina protocolos clínicos atuais, planejamento digital do sorriso e um cuidado próximo com cada paciente — da primeira consulta ao acompanhamento pós-tratamento.
+      </p>
+      <div class="cred-list">
+        <div class="cred-item">
+          <span class="num">01</span>
+          <div>
+            <h4>Formação e atualização contínua</h4>
+            <p>Especializações em estética e reabilitação oral, com participação constante em cursos de aperfeiçoamento clínico.</p>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="num">02</span>
+          <div>
+            <h4>Planejamento digital do sorriso</h4>
+            <p>Uso de imagem e simulação digital para que o paciente entenda e aprove cada etapa antes de começar.</p>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="num">03</span>
+          <div>
+            <h4>Atendimento humanizado</h4>
+            <p>Consultas sem pressa, com explicações claras e conforto para pacientes de todas as idades — inclusive os mais ansiosos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head" data-reveal="fade">
+      <div class="eyebrow">Especialidades</div>
+      <h2>Tratamentos pensados para cada fase do seu sorriso</h2>
+      <p>Da prevenção à reabilitação completa, cada procedimento é conduzido com técnica precisa e foco em resultados duradouros.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Avaliação e diagnóstico</h3>
+        <p>Exame clínico completo com imagem digital para um plano de tratamento claro e sob medida.</p>
+      </div>
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h3>Estética do sorriso</h3>
+        <p>Clareamento, lentes e facetas para um resultado natural, alinhado ao formato do seu rosto.</p>
+      </div>
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h10"/></svg></div>
+        <h3>Ortodontia</h3>
+        <p>Alinhadores e aparelhos fixos com acompanhamento próximo em cada etapa do movimento dental.</p>
+      </div>
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M6 8l6-6 6 6M6 16l6 6 6-6"/></svg></div>
+        <h3>Implantodontia</h3>
+        <p>Reposição de dentes ausentes com implantes de alta previsibilidade e planejamento guiado.</p>
+      </div>
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 019-3 5 5 0 019 3c0 4.5-4 8-8 11z"/></svg></div>
+        <h3>Prevenção e limpeza</h3>
+        <p>Profilaxia, aplicação de flúor e orientação de higiene para manter a saúde bucal em dia.</p>
+      </div>
+
+      <div class="service-card" data-reveal="scale">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+        <h3>Reabilitação oral</h3>
+        <p>Restauração completa da função e estética em casos mais complexos, com plano multidisciplinar.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="diff" id="diferenciais">
+  <div class="container">
+    <div class="section-head" data-reveal="fade">
+      <div class="eyebrow">Por que escolher</div>
+      <h2>Detalhes que fazem diferença no seu tratamento</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item" data-reveal="fade" style="transition-delay:.05s">
+        <b data-count="15">0</b>
+        <span>Anos dedicados à odontologia clínica</span>
+      </div>
+      <div class="diff-item" data-reveal="fade" style="transition-delay:.15s">
+        <b data-count="3200">0</b>
+        <span>Pacientes atendidos com acompanhamento próximo</span>
+      </div>
+      <div class="diff-item" data-reveal="fade" style="transition-delay:.25s">
+        <b data-count="30" data-suffix="+">0</b>
+        <span>Procedimentos e protocolos clínicos dominados</span>
+      </div>
+      <div class="diff-item" data-reveal="fade" style="transition-delay:.35s">
+        <b data-count="98" data-suffix="%">0</b>
+        <span>Dos pacientes indicam o consultório</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-head" data-reveal="fade">
+      <div class="eyebrow">Depoimentos</div>
+      <h2>O que dizem os pacientes</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card" data-reveal="scale">
+        <div class="t-stars">★★★★★</div>
+        <p>"Sempre tive receio de dentista, mas o Dr. Carlos explica cada passo com calma. Hoje encaro as consultas sem ansiedade nenhuma."</p>
+        <div class="t-who">
+          <div class="t-avatar">M</div>
+          <div><b>Mariana T.</b><span>Paciente desde 2021</span></div>
+        </div>
+      </div>
+      <div class="t-card" data-reveal="scale" style="transition-delay:.1s">
+        <div class="t-stars">★★★★★</div>
+        <p>"Fiz o clareamento e as facetas com ele. O resultado ficou muito natural, exatamente o que eu queria — sem exagero."</p>
+        <div class="t-who">
+          <div class="t-avatar">R</div>
+          <div><b>Rafael S.</b><span>Tratamento estético</span></div>
+        </div>
+      </div>
+      <div class="t-card" data-reveal="scale" style="transition-delay:.2s">
+        <div class="t-stars">★★★★★</div>
+        <p>"Atendimento atencioso do início ao fim. Consegui entender o planejamento antes de decidir, isso fez toda diferença."</p>
+        <div class="t-who">
+          <div class="t-avatar">C</div>
+          <div><b>Camila O.</b><span>Implante dentário</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contact" id="contato">
+  <div class="container contact-grid">
+    <div data-reveal="left">
+      <div class="eyebrow">Agende sua consulta</div>
+      <h2 style="margin-top:16px;font-size:clamp(1.9rem,3vw,2.4rem);">Vamos cuidar do seu sorriso juntos</h2>
+      <p style="margin-top:16px;color:#5b6b8c;line-height:1.7;">Preencha o formulário ou entre em contato diretamente. Retornamos em até um dia útil para confirmar o melhor horário.</p>
+
+      <div class="info-list">
+        <div class="info-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg></div>
+          <div><h4>Telefone / WhatsApp</h4><p>(27) 99999-0000</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+          <div><h4>E-mail</h4><p>contato@carlosbellote.com.br</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Endereço</h4><p>Vila Velha, Espírito Santo — atendimento com hora marcada</p></div>
+        </div>
+        <div class="info-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><h4>Horário</h4><p>Segunda a sexta, 8h às 18h · Sábado sob consulta</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal="right">
+      <form class="book" id="bookForm">
+        <h3>Solicitar agendamento</h3>
+        <p class="sub">Sem compromisso — nossa equipe confirma disponibilidade com você.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fname">Nome</label>
+            <input id="fname" type="text" placeholder="Seu nome completo" required>
+          </div>
+          <div class="field">
+            <label for="fphone">Telefone</label>
+            <input id="fphone" type="tel" placeholder="(00) 00000-0000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fservice">Serviço de interesse</label>
+          <select id="fservice">
+            <option>Avaliação e diagnóstico</option>
+            <option>Estética do sorriso</option>
+            <option>Ortodontia</option>
+            <option>Implantodontia</option>
+            <option>Prevenção e limpeza</option>
+            <option>Reabilitação oral</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fmsg">Mensagem (opcional)</label>
+          <textarea id="fmsg" rows="3" placeholder="Conte um pouco sobre o que você precisa"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Enviar solicitação</button>
+        <div class="form-success" id="formSuccess">✓ Solicitação enviada! Entraremos em contato em breve.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="mark" style="width:34px;height:34px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" width="18" height="18"><path d="M12 3c-3 0-5 1.5-5 4.2 0 3.6 1.6 8 2.6 10.4.4.9 1.7.9 2.1 0 .3-.7.7-1.6 1-2.6.1-.4.7-.4.8 0 .3 1 .7 1.9 1 2.6.4.9 1.7.9 2.1 0C17.4 15.2 19 10.8 19 7.2 19 4.5 17 3 14 3c-.7 0-1.4.2-2 .5-.6-.3-1.3-.5-2-.5z"/></svg>
+          </span>
+          Dr. Carlos Bellote
+        </div>
+        <p style="max-width:260px;margin-top:16px;font-size:.85rem;line-height:1.7;">Odontologia de precisão e cuidado humano, em cada etapa do seu sorriso.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <a href="tel:+5527999990000">(27) 99999-0000</a>
+          <a href="mailto:contato@carlosbellote.com.br">contato@carlosbellote.com.br</a>
+          <a href="#contato">Agendar consulta</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dr. Carlos Bellote · Odontologia. Todos os direitos reservados.</span>
+      <span>CRO regularizado</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll state
+  const navEl = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  const overlay = document.getElementById('mobileOverlay');
+  function toggleMenu(open){
+    burger.classList.toggle('open', open);
+    panel.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+  }
+  burger.addEventListener('click', () => toggleMenu(!panel.classList.contains('open')));
+  overlay.addEventListener('click', () => toggleMenu(false));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal], .swoosh-divider');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.18, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  // Staggered card reveal delay based on position within grid
+  document.querySelectorAll('.services-grid, .t-grid').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.09) + 's';
+    });
+  });
+
+  // Counter animation
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start)/duration, 1);
+          const eased = 1 - Math.pow(1-p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, {threshold:.6});
+  counters.forEach(c => counterIO.observe(c));
+
+  // Form submit (demo)
+  const form = document.getElementById('bookForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+
+  // Smooth anchor offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if(id.length > 1){
+        const target = document.querySelector(id);
+        if(target){
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({top:y, behavior:'smooth'});
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
